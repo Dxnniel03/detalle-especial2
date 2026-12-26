@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una última preguntita ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="respuesta-page">
+
+    <div class="petalos" id="petalos"></div>
+
+    <main class="respuesta-contenedor">
+
+        <p class="etiqueta">✦ UNA ÚLTIMA COSITA ✦</p>
+
+        <h1>Bueno, bonita... ♡</h1>
+
+        <p class="pregunta">
+            Después de este pequeño detalle,
+            ¿cómo piensas agradecerme?
+        </p>
+
+        <p class="subpregunta">
+            Elige sabiamente... tu respuesta será tomada muy en serio. JAJAJA.
+        </p>
+
+        <div class="opciones">
+
+            <button class="opcion" data-respuesta="Unos besitos 💋">
+                <span>💋</span>
+                Unos besitos
+            </button>
+
+            <button class="opcion" data-respuesta="Un abrazo muy largo 🫂">
+                <span>🫂</span>
+                Un abrazo muy largo
+            </button>
+
+            <button class="opcion" data-respuesta="Una salida por un cafecito ☕">
+                <span>☕</span>
+                Un cafecito conmigo
+            </button>
+
+            <button class="opcion" data-respuesta="Una cita bonita 🌹">
+                <span>🌹</span>
+                Una cita bonita
+            </button>
+
+            <button class="opcion" data-respuesta="Una transferencia JAJAJA 💸">
+                <span>💸</span>
+                Una transferencia
+            </button>
+
+            <button class="opcion" data-respuesta="Algo que yo elija después 🤭">
+                <span>🤭</span>
+                Algo que tú elijas después
+            </button>
+
+        </div>
+
+        <div class="respuesta-final" id="respuestaFinal">
+
+            <div class="corazon-final">♡</div>
+
+            <h2>¡Me parece un trato! 🤭</h2>
+
+            <p id="textoElegido"></p>
+
+            <p class="mensaje-final">
+                Aunque, siendo sincero, mi intención era
+                simplemente sacarte una sonrisa.
+                Lo demás ya será un bonito extra. ♡
+            </p>
+
+            <button class="boton-whatsapp" id="enviarWhatsApp">
+                Enviarme tu respuesta por WhatsApp ♡
+            </button>
+
+            <button class="boton-reiniciar" id="reiniciar">
+                Elegir otra respuesta
+            </button>
+
+        </div>
+
+        <div class="respuesta-personalizada">
+
+            <p>¿Ninguna de las anteriores?</p>
+
+            <textarea id="respuestaLibre"
+                placeholder="Entonces dime qué se te ocurre... ♡"></textarea>
+
+            <button class="boton-personalizado" id="enviarLibre">
+                Esta es mi respuesta ♡
+            </button>
+
+        </div>
+
+        <p class="firma-respuesta">
+            Gracias por llegar hasta aquí. ♡
+        </p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        const opciones = document.querySelectorAll(".opcion");
+        const respuestaFinal = document.getElementById("respuestaFinal");
+        const textoElegido = document.getElementById("textoElegido");
+        const reiniciar = document.getElementById("reiniciar");
+        const respuestaLibre = document.getElementById("respuestaLibre");
+        const enviarLibre = document.getElementById("enviarLibre");
+        const enviarWhatsApp = document.getElementById("enviarWhatsApp");
+
+        // Tu número de WhatsApp con clave de país, sin espacios ni signos.
+        const miWhatsApp = "52221490270";
+
+        let respuestaSeleccionada = "";
+
+        function mostrarRespuesta(respuesta) {
+
+            respuestaSeleccionada = respuesta;
+            textoElegido.textContent = "Has elegido: " + respuesta;
+
+            respuestaFinal.classList.add("visible");
+
+            respuestaFinal.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+        // Opciones predeterminadas
+        opciones.forEach(opcion => {
+
+            opcion.addEventListener("click", function() {
+                mostrarRespuesta(this.dataset.respuesta);
+            });
+
+        });
+
+        // Respuesta personalizada
+        enviarLibre.addEventListener("click", function() {
+
+            const texto = respuestaLibre.value.trim();
+
+            if (texto === "") {
+                respuestaLibre.focus();
+                respuestaLibre.placeholder = "¡No me dejes con la intriga! 🤭";
+                return;
+            }
+
+            mostrarRespuesta(texto);
+
+        });
+
+        // Enviar respuesta a WhatsApp
+        enviarWhatsApp.addEventListener("click", function() {
+
+            if (!respuestaSeleccionada) return;
+
+            const mensaje =
+                "Holaaa 🤭 Ya vi tu sorpresa y aquí está mi respuesta:\n\n" +
+                respuestaSeleccionada +
+                "\n\n♡";
+
+            const enlace =
+                "https://wa.me/" + miWhatsApp +
+                "?text=" + encodeURIComponent(mensaje);
+
+            window.open(enlace, "_blank");
+
+        });
+
+        // Volver a elegir
+        reiniciar.addEventListener("click", function() {
+
+            respuestaFinal.classList.remove("visible");
+            respuestaLibre.value = "";
+            respuestaSeleccionada = "";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+    </script>
+
+</body>
+</html>

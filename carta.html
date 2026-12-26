@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una cartita para ti ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="carta-page">
+
+    <div class="petalos" id="petalos"></div>
+
+    <main class="carta-contenedor">
+
+        <p class="etiqueta">✦ ALGO PARA TI ✦</p>
+
+        <h1>Hay algo que quiero decirte...</h1>
+
+        <p class="instruccion" id="instruccion">
+            Toca el sobre para descubrirlo ♡
+        </p>
+
+        <div class="sobre-area" id="sobreArea">
+
+            <div class="sobre" id="sobre">
+
+                <div class="sobre-fondo"></div>
+
+                <div class="sobre-solapa"></div>
+
+                <div class="carta-interior">
+                    <span>♡</span>
+                    <p>Para alguien especial</p>
+                </div>
+
+                <div class="sobre-frente">
+                    <span class="sello">♡</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="mensaje-carta" id="mensajeCarta">
+
+            <div class="papel">
+
+                <p class="saludo">Hola, bonita... ♡</p>
+
+                <p>
+                    Dicen que las flores son una bonita manera
+                    de expresar lo que uno siente.
+                </p>
+
+                <p>
+                    Y aunque no puedo entregarte unas cuantas
+                    en persona en este momento, quería encontrar
+                    una manera diferente de sacarte una sonrisa.
+                </p>
+
+                <p>
+                    Así que hice esto. Un pequeño espacio,
+                    unas cuantas palabras y un detalle que,
+                    aunque sea digital, lleva un poquito de intención.
+                </p>
+
+                <p>
+                    Espero que te guste y que al menos consiga
+                    regalarte una pequeña sonrisa.
+                </p>
+
+                <p class="despedida">
+                    Con cariño, para ti. ♡
+                </p>
+
+            </div>
+
+            <a href="regalo.html" class="boton-principal boton-carta">
+                Tengo otra sorpresa para ti ♡
+            </a>
+
+        </section>
+
+        <p class="firma-carta">Un detalle hecho con cariño</p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        const sobre = document.getElementById("sobre");
+        const mensaje = document.getElementById("mensajeCarta");
+        const instruccion = document.getElementById("instruccion");
+
+        sobre.addEventListener("click", function() {
+
+            if (sobre.classList.contains("abierto")) return;
+
+            sobre.classList.add("abierto");
+
+            instruccion.textContent = "Una cartita para ti... ♡";
+
+            setTimeout(() => {
+                mensaje.classList.add("visible");
+
+                mensaje.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 900);
+        });
+    </script>
+
+</body>
+</html>

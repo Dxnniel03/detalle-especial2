@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una sorpresa para ti ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="regalo-page">
+
+    <div class="petalos" id="petalos"></div>
+
+    <main class="regalo-contenedor">
+
+        <p class="etiqueta">✦ UN REGALITO PARA TI ✦</p>
+
+        <h1>Y ahora... ¡tu sorpresa! ♡</h1>
+
+        <p class="texto-regalo" id="textoRegalo">
+            Preparé algo especialmente para ti.
+            Toca el regalo para descubrirlo.
+        </p>
+
+        <div class="caja-area" id="cajaArea">
+
+            <div class="caja" id="caja">
+
+                <div class="caja-tapa"></div>
+                <div class="caja-cuerpo"></div>
+                <div class="caja-liston-vertical"></div>
+                <div class="caja-liston-horizontal"></div>
+
+                <div class="moño">
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="regalo-revelado" id="regaloRevelado">
+
+            <h2>¡Sorpresa! ♡</h2>
+
+            <div class="regalos-imagenes">
+
+                <div class="regalo-item">
+                    <img src="imagenes/imagentulipanes.jpg" alt="Tulipanes rosas">
+                    <p>Unas flores para alegrarte el día 🌷</p>
+                </div>
+
+                <div class="regalo-item">
+                    <img src="imagenes/imagenoso1.jpg" alt="Osito de peluche">
+                    <p>Y un osito para que te acompañe 🧸</p>
+                </div>
+
+            </div>
+
+            <p class="mensaje-regalo">
+                No sé si pueda entregarte esto en persona,
+                pero quería que tuvieras un detallito mío.
+                Espero que te guste mucho. ♡
+            </p>
+
+            <a href="respuesta.html" class="boton-principal">
+                Hay algo más que quiero preguntarte ♡
+            </a>
+
+        </section>
+
+        <p class="firma-regalo">Con cariño, para ti ♡</p>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        const caja = document.getElementById("caja");
+        const texto = document.getElementById("textoRegalo");
+        const revelado = document.getElementById("regaloRevelado");
+
+        caja.addEventListener("click", function() {
+
+            if (caja.classList.contains("abierta")) return;
+
+            caja.classList.add("abierta");
+
+            texto.textContent = "¡Espero que te guste! ♡";
+
+            setTimeout(() => {
+                revelado.classList.add("visible");
+
+                revelado.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }, 900);
+
+        });
+    </script>
+
+</body>
+</html>
